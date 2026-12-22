@@ -30,18 +30,6 @@
 }
 
 /* Animations */
-@keyframes float {
-
-    0%,
-    100% {
-        transform: translateY(0px);
-    }
-
-    50% {
-        transform: translateY(-20px);
-    }
-}
-
 @keyframes bounce {
 
     0%,
@@ -174,12 +162,10 @@ h6 {
     color: #000;
     border-radius: 50px;
     padding: 1rem 2.5rem;
-    box-shadow: 0 0 20px rgba(0, 230, 255, 0.2);
 }
 
 .btn-hero:hover {
     transform: translateY(-2px);
-    box-shadow: 0 0 30px rgba(0, 230, 255, 0.4);
     background: #33ebff;
 }
 
@@ -340,31 +326,6 @@ h6 {
     inset: 0;
     background: radial-gradient(circle, rgba(0, 230, 255, 0.05), transparent 60%);
     z-index: 0;
-}
-
-.float-shape {
-    position: absolute;
-    border-radius: 50%;
-    filter: blur(80px);
-    z-index: 0;
-    animation: float 10s infinite ease-in-out;
-}
-
-.shape-1 {
-    top: 25%;
-    left: 10%;
-    width: 300px;
-    height: 300px;
-    background: rgba(0, 230, 255, 0.1);
-}
-
-.shape-2 {
-    bottom: 25%;
-    right: 10%;
-    width: 400px;
-    height: 400px;
-    background: rgba(255, 148, 26, 0.08);
-    animation-delay: 5s;
 }
 
 .hero-content-wrapper {
@@ -615,7 +576,6 @@ h6 {
     justify-content: center;
     color: black;
     font-size: 0.9rem;
-    box-shadow: 0 0 15px rgba(0, 230, 255, 0.5);
     z-index: 2;
 }
 
@@ -1165,7 +1125,6 @@ h6 {
 
 .cert-link:hover {
     color: var(--white);
-    text-shadow: 0 0 10px rgba(0, 230, 255, 0.5);
 }
 
 .about-text p {
@@ -1289,4 +1248,43 @@ h6 {
 .project-card-new .project-content-new {
     height: auto;
     flex: 1;
+}
+
+/* The two main projects take a full row each, image beside the text */
+.project-feature {
+    grid-column: 1 / -1;
+}
+
+/* Match each screenshot's own background */
+.project-feature .project-thumb {
+    background: #f7f8f3;
+}
+
+.project-feature .project-thumb-ga4 {
+    background: #efefef;
+}
+
+@media (min-width: 1100px) {
+    .project-card-new.project-feature {
+        display: grid;
+        grid-template-columns: 1.15fr 1fr;
+        align-items: stretch;
+    }
+
+    .project-feature .project-thumb {
+        aspect-ratio: auto;
+        height: 100%;
+        border-bottom: 0;
+        border-right: 1px solid var(--card-border);
+    }
+
+    /* Show the whole screenshot instead of cropping its sides */
+    .project-feature .project-thumb img {
+        object-fit: contain;
+        object-position: center;
+    }
+
+    .project-feature h3 {
+        font-size: 1.5rem;
+    }
 }
