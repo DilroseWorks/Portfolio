@@ -199,6 +199,15 @@ h6 {
     color: var(--primary-color);
 }
 
+.btn-live {
+    background: var(--primary-color);
+    color: #000;
+}
+
+.btn-live:hover {
+    background: #33ebff;
+}
+
 /* Utilities */
 .text-center {
     text-align: center;
